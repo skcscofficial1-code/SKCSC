@@ -309,6 +309,11 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.25;margin-bottom:20px;text-wra
 #research-centrifugal{padding:0;min-height:0}
 #research-centrifugal .research-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 6vw;background:#fff;border-bottom:1px solid #d5d9ee;font-family:"SutonnyOMJ","Hind Siliguri",sans-serif;color:#565b82}
 #research-centrifugal iframe{display:block;width:100%;height:calc(100vh - 118px);min-height:560px;border:0;background:#12123f}
+/* v33: WhatsApp number field on the #student form */
+#student .apply-form input{font-family:"SutonnyOMJ","Hind Siliguri",'Inter',sans-serif;font-size:20px;color:#10151f;background:#fff;border:1px solid #10151f55;border-radius:4px;height:58px;padding:0 14px;width:100%;box-sizing:border-box}
+#student .apply-form input::placeholder{color:#8a93a1}
+#student .apply-form input:focus{outline:2px solid #1f9d55;outline-offset:1px;border-color:#1f9d55}
+#student .apply-form .hint{font-size:17px;color:#5b6472;font-weight:400}
 /* v32: Python in AI research page (page images + PDF download + contribution note) */
 #research-python{padding:0;min-height:0}
 #research-python .research-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 6vw;background:#fff;border-bottom:1px solid #d5d9ee;font-family:'Inter',sans-serif;color:#565b82}
@@ -1147,6 +1152,11 @@ nav .brand{font-weight:800}
         <option>Program Management</option><option>Promoter &amp; Social</option><option>Designer</option><option>Treasurer</option><option>Representative</option>
       </select>
     </label>
+    <label>তোমার হোয়াটসঅ্যাপ নম্বর
+      <input type="tel" name="whatsapp" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="01XXXXXXXXX" required>
+      <span class="hint">যে নম্বরে হোয়াটসঅ্যাপ চালু আছে, সেটা দাও।</span>
+    </label>
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="submit-row"><button type="submit" class="btn">জমা দাও</button><a class="back" href="#apply">← আইডি বদলাও</a></div>
     <p class="apply-msg" id="apply-msg" role="status" aria-live="polite"></p>
   </form>
@@ -1258,7 +1268,7 @@ addEventListener('hashchange',sync);sync()})();
    (for example a Google Apps Script web-app URL). While it is empty nothing is sent.
    NAMES: Science section A, in order of student ID (20261001 onwards). Only names: keep
    parents' names, board roll/registration numbers and photos out of this public file. */
-(function(){const APPLY_ENDPOINT="";
+(function(){const APPLY_ENDPOINT="https://formsubmit.co/ajax/skcscofficial1@gmail.com";
 const NAMES=[
 "MD. RONY AHAMED",
 "MD. SABBIR HOSSEN",
@@ -1361,7 +1371,7 @@ const name=NAMES[n-20261001]||'';
 return{id,group,name,section:name?'A':''}};
 const say=(t,c)=>{msg.textContent=t;msg.className='apply-msg '+(c||'')};
 const show=()=>{$('st-name').textContent=student.name||'তালিকায় এখনও যোগ হয়নি';$('st-id').textContent=student.id;$('st-group').textContent=student.group;
-$('st-sec').textContent=student.section;$('st-sec-row').hidden=!student.section;fm.reset();say('')};
+$('st-sec').textContent=student.section;$('st-sec-row').hidden=!student.section;fm.reset();fm.querySelector('button[type=submit]').disabled=false;say('')};
 idForm.addEventListener('submit',e=>{e.preventDefault();
 if(!/^\d{8}$/.test(idf.value)){idMsg.textContent='স্টুডেন্ট আইডি ৮টি সংখ্যার হতে হবে।';idf.focus();return}
 student=find(idf.value);
@@ -1371,11 +1381,14 @@ const guard=()=>{if(location.hash==='#student'&&!student)location.replace('#appl
 addEventListener('hashchange',guard);guard();
 fm.addEventListener('submit',async e=>{e.preventDefault();
 if(!fm.elements.category.value){say('পছন্দের ক্যাটাগরি বেছে নাও।','err');return}
+const bn2='০১২৩৪৫৬৭৮৯';let wa=fm.elements.whatsapp.value.replace(/[০-৯]/g,c=>bn2.indexOf(c)).replace(/[\s\-()]/g,'');
+if(/^\+?880/.test(wa))wa='0'+wa.replace(/^\+?880/,'');
+if(!/^01[3-9]\d{8}$/.test(wa)){say('সঠিক হোয়াটসঅ্যাপ নম্বর দাও (যেমন 01712345678)।','err');fm.elements.whatsapp.focus();return}
 if(!APPLY_ENDPOINT){say('ফর্ম জমা নেওয়ার ব্যবস্থা এখনও চালু হয়নি। একটু পরে আবার চেষ্টা করো।','err');return}
-const data=new FormData(fm);data.append('student_id',student.id);data.append('name',student.name);data.append('group',student.group);
+const data=new FormData(fm);data.set('whatsapp',wa);data.append('student_id',student.id);data.append('section',student.section||'');data.append('_subject','নতুন আবেদন: '+(student.name||'নাম নেই')+' ('+student.id+')');data.append('_template','table');data.append('_captcha','false');data.append('name',student.name);data.append('group',student.group);
 const b=fm.querySelector('button[type=submit]');b.disabled=true;say('পাঠানো হচ্ছে…');
-try{await fetch(APPLY_ENDPOINT,{method:'POST',mode:'no-cors',body:data});fm.reset();say('তোমার আবেদন জমা হয়েছে। ধন্যবাদ!','ok')}
-catch(x){say('পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।','err')}
+try{const r=await fetch(APPLY_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:data});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw{srv:1,m:String(j.message||r.status)};fm.reset();say('আপনার আবেদনটি জমা করা হয়েছে। পরবর্তী আপডেট আপনাকে আপনার হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।','ok');return}
+catch(x){if(x&&x.srv){say(/activat/i.test(x.m)?'ফর্মটি এখনও চালু করা হয়নি। skcscofficial1@gmail.com-এর ইনবক্স বা স্প্যাম ফোল্ডারে FormSubmit-এর ইমেইলে Activate Form চাপুন, তারপর আবার জমা দিন।':'ইমেইল সার্ভিস আবেদন নেয়নি ('+x.m+')। একটু পরে আবার চেষ্টা করো।','err')}else{say('সার্ভারের সাথে যোগাযোগ করা যায়নি। এই পেজটা GitHub-এর লিংক থেকে খুলে ইন্টারনেট দেখে আবার চেষ্টা করো।','err')}}
 b.disabled=false});
 })();
 </script>
