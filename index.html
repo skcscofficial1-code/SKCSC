@@ -440,7 +440,10 @@ nav .brand{font-weight:800}
 .dd-menu .has-sub>a{display:flex;justify-content:space-between;gap:18px}
 .dd-menu .has-sub>a::after{content:"▾";font-size:.8em;opacity:.7}
 .dd-menu .sub{display:none;padding:2px 0 8px;margin:0 0 4px 18px;border-left:2px solid #d6401f}
-.dd-menu .sub a{padding:8px 16px;font-size:.92em}
+.dd-menu .sub a{padding:8px 16px;font-size:.92em;position:relative;z-index:1;cursor:pointer;pointer-events:auto}
+.dd-menu .has-sub{position:relative}
+/* the Physics research list is always open inside the menu, so the menu never changes height while the pointer moves (it used to collapse and close the menu) */
+.dd-menu .sub{display:block}
 .dd-menu .sub-k{display:block;padding:6px 16px 4px;font:700 12px/1 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ff8a6b}
 .dd-menu .has-sub:hover>.sub,.dd-menu .has-sub:focus-within>.sub{display:block}
 @media(max-width:700px){.dd-menu .sub{display:block}}
@@ -458,9 +461,9 @@ nav .brand{font-weight:800}
         <a role="menuitem" href="#details-physics">Physics</a>
         <div class="sub" role="menu" aria-label="Physics research papers">
           <span class="sub-k">Research Papers</span>
-          <a role="menuitem" href="#paper-centrifugal">Centrifugal Rounds Related</a>
-          <a role="menuitem" href="#paper-antimatter">Antimatter</a>
-          <a role="menuitem" href="#paper-blackhole">Black Hole</a>
+          <a role="menuitem" href="#details-research">Centrifugal Rounds Related</a>
+          <a role="menuitem" href="#details-research">Antimatter</a>
+          <a role="menuitem" href="#details-research">Black Hole</a>
         </div>
       </div>
       <a role="menuitem" href="#details-chemistry">Chemistry</a>
@@ -1375,6 +1378,11 @@ nav .brand{font-weight:800}
 </div>
     </div>
   </div>
+</section>
+<section id="details-research" class="subpage">
+  <span class="eyebrow">Research Papers</span><h2>Oops! It’s in development.</h2>
+  <p class="lead">We’re still building this page. Please check back soon.</p>
+  <a class="back" href="#departments">← ফিরে যাও</a>
 </section>
 <section id="details-chemistry" class="subpage">
   <span class="eyebrow">কেমিস্ট্রি</span><h2>Oops! It’s in development.</h2>
