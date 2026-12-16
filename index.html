@@ -447,6 +447,28 @@ nav .brand{font-weight:800}
 .dd-menu .sub-k{display:block;padding:6px 16px 4px;font:700 12px/1 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ff8a6b}
 .dd-menu .has-sub:hover>.sub,.dd-menu .has-sub:focus-within>.sub{display:block}
 @media(max-width:700px){.dd-menu .sub{display:block}}
+
+/* Our Community: member cards (name, member ID, role only; no phone numbers or other personal data) */
+#about .members{margin-top:48px}
+#about .members h3{font:800 26px/1.2 'Inter',sans-serif;margin:0 0 6px;color:#10151f}
+#about .m-sub{margin:0 0 24px;color:#5b6472}
+#about .m-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#about .m-card{display:flex;flex-direction:column;gap:8px;padding:16px 18px;background:#fff;border:1px solid #10151f22;border-radius:8px}
+#about .m-name{font:700 17px/1.3 'Inter',sans-serif;color:#10151f}
+#about .m-id{font:500 13px/1 'Inter',sans-serif;letter-spacing:.04em;color:#565b82}
+#about .m-role{align-self:flex-start;font:700 12px/1 'Inter',sans-serif;padding:5px 10px;border-radius:999px;background:#eef0f7;color:#2b3350}
+#about .m-role.com{background:#d6401f;color:#fff}
+#about .m-join{margin-top:40px}
+#about .m-join .m-grp{margin-top:0}
+#about .m-join-btns{display:flex;flex-wrap:wrap;gap:12px}
+#about .m-join-btn{display:inline-block;padding:12px 26px;border-radius:999px;font:600 15px/1 'Inter',sans-serif;color:#fff;transition:transform .2s,box-shadow .2s}
+#about a.m-join-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0003}
+#about .m-join-btn.ig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}
+#about .m-join-btn.wa{background:#25d366}
+#about .m-join-btn.off{opacity:.5;cursor:not-allowed}
+#about .m-grp{font:700 13px/1 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d6401f;margin:28px 0 14px}
+#about .m-f{display:flex;flex-direction:column;gap:3px;font:400 13px/1.35 'Inter',sans-serif;color:#2b3350}
+#about .m-f b{font:700 11px/1 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#565b82}
 </style>
 </head>
 <body>
@@ -559,6 +581,42 @@ nav .brand{font-weight:800}
   <span class="eyebrow">পরিচিতি</span><h2>আমাদের পরিচিতি</h2>
   <p>শহীদ কামারুজ্জামান কলেজের বিজ্ঞানপ্রেমী শিক্ষার্থীদের নতুন ক্লাব।</p>
   <a class="more-btn" href="#details-about">বিস্তারিত</a>
+  <div class="members">
+    <h3>Our Members</h3>
+    <p class="m-sub">SKCSC · Session 2026-2027</p>
+    <h4 class="m-grp">Committee Members</h4>
+    <ul class="m-grid">
+    <li class="m-card"><span class="m-name">Ahon Reza</span><span class="m-id">SKCSC-M-002</span><span class="m-role com">Committee Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy</span></span><span class="m-f"><b>Preferred Club Track</b><span>Online Science Magazine, Olympiads, Quizzes &amp; Fests, Weekly Practical Lab Support</span></span><span class="m-f"><b>Verifiable Skills</b><span>Coding / Presentation / Other</span></span></li>
+    <li class="m-card"><span class="m-name">Rakibul Hasan</span><span class="m-id">SKCSC-M-003</span><span class="m-role com">Committee Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>2-Person Research &amp; Projects, Online Science Magazine, Weekly Practical Lab Support</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing, Graphic Design / Video Edit, Coding / Presentation / Other</span></span></li>
+    <li class="m-card"><span class="m-name">Md. Mehrab Islam</span><span class="m-id">SKCSC-M-009</span><span class="m-role com">Committee Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy, Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>2-Person Research &amp; Projects, Online Science Magazine, Olympiads, Quizzes &amp; Fests, Weekly Practical Lab Support</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing, Coding / Presentation / Other</span></span></li>
+    <li class="m-card"><span class="m-name">Md Ridwanul Islam</span><span class="m-id">SKCSC-M-010</span><span class="m-role com">Committee Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy, Chemistry &amp; Lab Science, Biology (Botany / Zoology), Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>2-Person Research &amp; Projects, Olympiads, Quizzes &amp; Fests, Weekly Practical Lab Support</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing, Event / PR Management, Coding / Presentation / Other</span></span></li>
+    <li class="m-card"><span class="m-name">Jaber Ansari Araf</span><span class="m-id">SKCSC-M-011</span><span class="m-role com">Committee Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Biology (Botany / Zoology)</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Event / PR Management</span></span></li>
+    </ul>
+    <h4 class="m-grp">General Members</h4>
+    <ul class="m-grid">
+    <li class="m-card"><span class="m-name">Sakib</span><span class="m-id">SKCSC-M-001</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Md. Fabiha Islam Chowdhury</span><span class="m-id">SKCSC-M-004</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Biology (Botany / Zoology)</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Sibli Ahmed Siam</span><span class="m-id">SKCSC-M-005</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Md. Sakib Hasan</span><span class="m-id">SKCSC-M-006</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Abdullah Al Moeen</span><span class="m-id">SKCSC-M-007</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Mst. Tonima Akter Shimu</span><span class="m-id">SKCSC-M-008</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Biology (Botany / Zoology), Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>2-Person Research &amp; Projects, Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>—</span></span></li>
+    <li class="m-card"><span class="m-name">Walid Hossain Nirob</span><span class="m-id">SKCSC-M-013</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy, Chemistry &amp; Lab Science, Biology (Botany / Zoology), Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>2-Person Research &amp; Projects, Online Science Magazine, Olympiads, Quizzes &amp; Fests, Weekly Practical Lab Support</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing, Event / PR Management, Coding / Presentation / Other</span></span></li>
+    <li class="m-card"><span class="m-name">Mohammad Abdur Rahman</span><span class="m-id">SKCSC-M-014</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy, Chemistry &amp; Lab Science, Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Munem Shahriar</span><span class="m-id">SKCSC-M-015</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy, Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>—</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Shahed Ahmed</span><span class="m-id">SKCSC-M-016</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy, Chemistry &amp; Lab Science, Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Adib Rahman</span><span class="m-id">SKCSC-M-017</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>2-Person Research &amp; Projects</span></span><span class="m-f"><b>Verifiable Skills</b><span>Coding / Presentation / Other</span></span></li>
+    <li class="m-card"><span class="m-name">Md. Mostafizur Rahman Rahat</span><span class="m-id">SKCSC-M-018</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Mathematics &amp; ICT</span></span><span class="m-f"><b>Preferred Club Track</b><span>2-Person Research &amp; Projects</span></span><span class="m-f"><b>Verifiable Skills</b><span>Article / Content Writing</span></span></li>
+    <li class="m-card"><span class="m-name">Ahnaf Labib Shad</span><span class="m-id">SKCSC-M-019</span><span class="m-role">General Member</span><span class="m-f"><b>Preferred Academic Department</b><span>Physics &amp; Astronomy</span></span><span class="m-f"><b>Preferred Club Track</b><span>Olympiads, Quizzes &amp; Fests</span></span><span class="m-f"><b>Verifiable Skills</b><span>Event / PR Management</span></span></li>
+    </ul>
+    <div class="m-join">
+      <h4 class="m-grp">Join Us</h4>
+      <p class="m-sub">Join us on Instagram &amp; WhatsApp</p>
+      <div class="m-join-btns">
+        <a class="m-join-btn ig" href="https://www.instagram.com/p/Dg9i0SzGgk5/" target="_blank" rel="noopener">Instagram</a>
+        <span class="m-join-btn wa off" aria-disabled="true">WhatsApp · link coming soon</span>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="apply">
