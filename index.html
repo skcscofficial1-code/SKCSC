@@ -278,24 +278,6 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.25;margin-bottom:20px;text-wra
 .sechead .eyebrow{color:#d6401f}
 .sechead p{color:#5b6472}
 /* v27: ID entry on #apply and the #student page */
-#student h2,#student .info,#student .apply-form,#student .apply-form select,#student .btn,#student .back,#student .apply-msg,#apply #sid,#apply .apply-form label{font-family:"SutonnyOMJ","Hind Siliguri",'Inter',sans-serif;font-weight:400;font-synthesis:none}
-#student h2{font-size:clamp(38px,4.6vw,60px);margin-bottom:24px;text-decoration:underline;text-decoration-color:#d6401f;text-decoration-thickness:4px;text-underline-offset:12px}
-#student .info{max-width:520px;margin:0}
-#student .info div{display:grid;grid-template-columns:6.5em 1fr;gap:16px;padding:14px 0;border-top:1px solid #2b313b;font-size:22px}
-#student .info div:last-child{border-bottom:1px solid #2b313b}
-#student .info div[hidden]{display:none}
-#student .info dt{color:#5b6472}#student .info dd{margin:0;overflow-wrap:anywhere}
-#student .apply-form{display:grid;gap:22px;max-width:520px;margin-top:32px}
-#student .apply-form label{display:grid;gap:8px;font-size:22px}
-#student .apply-form select{font-size:20px;color:#10151f;background:#fff;border:1px solid #10151f55;border-radius:4px;padding:12px 14px;width:100%}
-#student .apply-form select:focus{outline:2px solid #1f9d55;outline-offset:1px}
-#student .submit-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
-#student .btn{background:#1f9d55;color:#fff;border:0;cursor:pointer;font-size:24px;padding:12px 32px}
-#student .back{font-size:22px}
-#student .apply-msg{margin:0;min-height:1.5em;font-size:20px;color:#5b6472}
-#student .apply-msg.ok{color:#1f9d55}#student .apply-msg.err{color:#d6401f}
-#student .apply-form select{height:58px;min-height:58px;padding:0 14px;box-sizing:border-box}
-#student .btn,#apply #id-form .btn{line-height:1.5;height:auto;padding:8px 32px}
 /* v28: Research & Files dropdown and the centrifugal research page */
 .dd{position:relative}
 .dd-t{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -309,11 +291,77 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.25;margin-bottom:20px;text-wra
 #research-centrifugal{padding:0;min-height:0}
 #research-centrifugal .research-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 6vw;background:#fff;border-bottom:1px solid #d5d9ee;font-family:"SutonnyOMJ","Hind Siliguri",sans-serif;color:#565b82}
 #research-centrifugal iframe{display:block;width:100%;height:calc(100vh - 118px);min-height:560px;border:0;background:#12123f}
-/* v33: WhatsApp number field on the #student form */
-#student .apply-form input{font-family:"SutonnyOMJ","Hind Siliguri",'Inter',sans-serif;font-size:20px;color:#10151f;background:#fff;border:1px solid #10151f55;border-radius:4px;height:58px;padding:0 14px;width:100%;box-sizing:border-box}
-#student .apply-form input::placeholder{color:#8a93a1}
-#student .apply-form input:focus{outline:2px solid #1f9d55;outline-offset:1px;border-color:#1f9d55}
-#student .apply-form .hint{font-size:17px;color:#5b6472;font-weight:400}
+/* v35: Member Recruitment Form on #apply (replaces the student-ID step) */
+#apply .btn[hidden]{display:none}
+#apply .rf-open{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;margin-top:8px}
+#apply .rf{--navy:#10244a;--line:#c9d3e6;--tint:#f5f7fb;display:block;max-width:900px;margin:32px 0 0;padding-bottom:20px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 40px #10244a14;color:#10151f;font:400 15px/1.5 Arial,'Helvetica Neue','Hind Siliguri',sans-serif;font-synthesis:none}
+#apply .rf[hidden]{display:none}
+#apply .rf *{box-sizing:border-box}
+#apply .rf input,#apply .rf select,#apply .rf textarea{font:inherit;color:#10151f}
+#apply .rf :where(p){margin:0}
+#apply .rf-head{display:grid;grid-template-columns:92px 1fr auto 112px;grid-template-areas:"crest title meta photo";gap:16px 18px;align-items:center;padding:20px 22px 16px;border-bottom:3px solid var(--navy)}
+#apply .rf-crest{grid-area:crest;width:92px;height:92px;object-fit:contain}
+#apply .rf-title{grid-area:title}
+#apply .rf-college{font:700 12px/1.35 Arial,'Helvetica Neue',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#b5481b;margin-bottom:4px}
+#apply .rf-h{font:700 clamp(22px,3.2vw,30px)/1.15 Georgia,'Times New Roman',serif;color:var(--navy)}
+#apply .rf-sub{margin-top:6px;color:#56627d;font-size:13px}
+#apply .rf-meta{grid-area:meta;border:1px solid var(--line);background:var(--tint);padding:10px 14px;font-size:13px;line-height:1.7;min-width:150px}
+#apply .rf-photowrap{grid-area:photo;position:relative;width:112px}
+#apply .rf-photo{position:relative;display:grid;place-items:center;width:112px;height:140px;padding:8px;border:1.5px dashed #7d8aa6;background:var(--tint);text-align:center;font-size:11px;line-height:1.35;color:#56627d;cursor:pointer;overflow:hidden}
+#apply .rf-photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#apply .rf-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#apply .rf-photo.has img{display:block}
+#apply .rf-photo.has span{display:none}
+#apply .rf-photo:focus-within{outline:2px solid #1f9d55;outline-offset:2px}
+#apply .rf-photo-x{position:absolute;top:4px;right:4px;z-index:2;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#10244acc;color:#fff;font-size:13px;line-height:24px;cursor:pointer}
+#apply .rf-photo-x[hidden]{display:none}
+#apply .rf-bar{margin:22px 22px 0;padding:9px 14px;background:var(--navy);color:#fff;font:700 15px/1.3 Georgia,'Times New Roman',serif}
+#apply .rf-grid{display:grid;grid-template-columns:150px 1fr 150px 1fr;gap:1px;margin:0 22px;border:1px solid var(--line);border-top:0;background:var(--line)}
+#apply .rf-k,#apply .rf-v{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;min-height:46px;padding:8px 12px;background:#fff}
+#apply .rf-k{background:var(--tint);font-weight:700;font-size:14px;color:#1b2a4a}
+#apply .rf-v.wide{grid-column:span 3}
+#apply .rf-v:focus-within{box-shadow:inset 0 0 0 2px #1f9d55}
+#apply .rf-v input[type=text],#apply .rf-v input[type=tel],#apply .rf-v input[type=email],#apply .rf-v select{width:100%;padding:4px 0;border:0;background:transparent;font-size:15px;outline:0}
+#apply .rf-v input::placeholder{color:#9aa3b5}
+#apply .rf-v .rf-other{width:96px;border-bottom:1px solid #7d8aa6;padding:2px 4px}
+#apply .rf-v .rf-other:disabled{border-bottom-color:#d5dbe8}
+#apply .rf-opt{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+#apply .rf-opt input{width:17px;height:17px;margin:0;accent-color:var(--navy);flex:none}
+#apply .rf-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 22px;border:1px solid var(--line);border-top:0;background:var(--line)}
+#apply .rf-col{display:grid;gap:10px;align-content:start;padding:12px 14px;background:#fff}
+#apply .rf-col b{display:block;font-size:14px;color:#1b2a4a}
+#apply .rf-box{margin:0 22px;border:1px solid var(--line);border-top:0}
+#apply .rf-ql{display:block;padding:10px 14px;background:var(--tint);font-weight:700;font-size:14px;color:#1b2a4a}
+#apply .rf-ql2{border-top:1px solid var(--line)}
+#apply .rf-box textarea{display:block;width:100%;min-height:96px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:#fff;font-size:15px;resize:vertical;outline:0}
+#apply .rf-box textarea:focus{box-shadow:inset 0 0 0 2px #1f9d55}
+#apply .rf-decl{margin:0 22px;padding:14px 16px;border:1px solid var(--line);border-top:0;background:var(--tint);font-size:14px;line-height:1.6;color:#2a3550}
+#apply .rf-agree{display:flex;margin:14px 22px 0}
+#apply .rf-sign{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 22px 0}
+#apply .rf-sign label{display:grid;gap:2px;font-weight:700;font-size:13px;color:#1b2a4a}
+#apply .rf-sign input{width:100%;padding:8px 2px;border:0;border-bottom:1.5px solid #1b2a4a;background:transparent;font-size:16px;font-weight:400;outline:0}
+#apply .rf-sign input:focus{border-bottom-color:#1f9d55}
+#apply .rf-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin:22px 22px 0}
+#apply .rf-note{margin:26px 22px 0;color:#56627d;font-size:12px}
+#apply .rf .btn{line-height:1.5;padding:8px 32px}
+@media(max-width:720px){
+#apply .rf-head{grid-template-columns:60px minmax(0,1fr) 84px;grid-template-areas:"crest title photo" "meta meta meta";gap:12px;padding:16px 14px 14px}
+#apply .rf-crest{width:60px;height:60px}
+#apply .rf-title{min-width:0}
+#apply .rf-meta{min-width:0}
+#apply .rf-photowrap,#apply .rf-photo{width:84px}#apply .rf-photo{height:108px;padding:4px;font-size:10px}
+#apply .rf-grid{grid-template-columns:120px 1fr}
+#apply .rf-v.wide{grid-column:auto}
+#apply .rf-cols,#apply .rf-sign{grid-template-columns:1fr}
+#apply .rf-bar,#apply .rf-grid,#apply .rf-cols,#apply .rf-box,#apply .rf-decl{margin-left:14px;margin-right:14px}
+#apply .rf-agree,#apply .rf-sign,#apply .rf-foot,#apply .rf-note{margin-left:14px;margin-right:14px}}
+#apply .rf-k{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:0 4px}
+#apply .rf-sign label{display:block}
+#apply .rf-sign input{display:block;margin-top:2px}
+#apply .rf-req{color:#d6401f;font-style:normal;font-weight:700;margin-left:2px}
+#apply .rf-star{margin:14px 22px 0;color:#56627d;font-size:13px}
+#apply .rf-opt-tag{float:right;font:400 12px/1.6 Arial,'Helvetica Neue','Hind Siliguri',sans-serif;color:#c9d3e6}
+@media(max-width:720px){#apply .rf-star{margin-left:14px;margin-right:14px}}
 /* v32: Python in AI research page (page images + PDF download + contribution note) */
 #research-python{padding:0;min-height:0}
 #research-python .research-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 6vw;background:#fff;border-bottom:1px solid #d5d9ee;font-family:'Inter',sans-serif;color:#565b82}
@@ -463,12 +511,101 @@ nav .brand{font-weight:800}
   </ol>
   <h3>আমাদের বিভাগ</h3>
   <ul class="depts"><li>পদার্থবিজ্ঞান</li><li>কেমিস্ট্রি</li><li>বায়োলজি</li><li>ম্যাথ</li></ul>
-  <form id="id-form" class="apply-form" novalidate>
-    <label for="sid">ফর্ম পূরণ করার জন্য তোমার স্টুডেন্ট আইডি দাও</label>
-    <input id="sid" type="text" inputmode="numeric" enterkeyhint="go" maxlength="8" autocomplete="off" placeholder="৮ সংখ্যার স্টুডেন্ট আইডি">
-    <div class="submit-row"><button type="submit" class="btn">এন্টার</button><a class="back" href="#">← ফিরে যাও</a></div>
-    <p class="apply-msg err" id="id-msg" role="alert"></p>
+  <div class="rf-open" id="rf-open-row">
+    <button type="button" class="btn" id="open-form" aria-controls="apply-form" aria-expanded="false">ফর্ম ফিল আপ করো</button>
+    <a class="back" href="#">← ফিরে যাও</a>
+  </div>
+  <form id="apply-form" class="rf" novalidate hidden>
+    <div class="rf-head">
+      <img class="rf-crest" id="rf-crest" alt="SKCSC crest">
+      <div class="rf-title">
+        <p class="rf-college">Shahid A.H.M. Kamaruzzaman Govt. Degree College, Rajshahi</p>
+        <p class="rf-h" role="heading" aria-level="3">Member Recruitment Form</p>
+        <p class="rf-sub"><b>SKCSC</b> • Official Student Membership &amp; Working Team Application</p>
+      </div>
+      <div class="rf-meta"><b>Date:</b> <span id="rf-date"></span><br><b>Session:</b> 2026–2027</div>
+      <div class="rf-photowrap">
+        <label class="rf-photo" id="rf-photo" title="Add photo (optional)">
+          <span>Attach 1 Copy<br>Passport / Stamp Size Photo<br><em>ঐচ্ছিক / Optional</em></span>
+          <img id="rf-photo-img" alt="Applicant photo preview">
+          <input type="file" id="rf-photo-in" accept="image/*" aria-label="Passport or stamp size photo (optional)">
+        </label>
+        <button type="button" class="rf-photo-x" id="rf-photo-x" hidden aria-label="Remove photo">✕</button>
+      </div>
+    </div>
+
+    <p class="rf-star"><i class="rf-req" aria-hidden="true">*</i> চিহ্নিত ঘরগুলো আবশ্যক। ৩ নম্বর অংশ এবং ছবি ঐচ্ছিক।</p>
+    <div class="rf-bar" role="heading" aria-level="4">1. Personal &amp; Academic Information</div>
+    <div class="rf-grid">
+      <label class="rf-k" for="rf-name">Full Name (English) <i class="rf-req" aria-hidden="true">*</i></label>
+      <div class="rf-v wide"><input type="text" id="rf-name" name="full_name" autocomplete="name" maxlength="80"></div>
+
+      <div class="rf-k">Class / Year <i class="rf-req" aria-hidden="true">*</i></div>
+      <div class="rf-v"><label class="rf-opt"><input type="radio" name="class_year" value="Class XI"> Class XI</label><label class="rf-opt"><input type="radio" name="class_year" value="Class XII"> Class XII</label></div>
+      <div class="rf-k">Section &amp; Group <i class="rf-req" aria-hidden="true">*</i></div>
+      <div class="rf-v"><label class="rf-opt"><input type="radio" name="section_group" value="Sec A"> Sec A</label><label class="rf-opt"><input type="radio" name="section_group" value="Sec B"> Sec B</label><label class="rf-opt"><input type="radio" name="section_group" value="Other"> Other:</label><input type="text" class="rf-other" id="rf-other" name="section_other" maxlength="30" disabled aria-label="Other section or group"></div>
+
+      <label class="rf-k" for="rf-roll">College Roll No. <i class="rf-req" aria-hidden="true">*</i></label>
+      <div class="rf-v"><input type="text" id="rf-roll" name="roll" inputmode="numeric" maxlength="12"></div>
+      <label class="rf-k" for="rf-blood">Blood Group <i class="rf-req" aria-hidden="true">*</i></label>
+      <div class="rf-v"><select id="rf-blood" name="blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+
+      <label class="rf-k" for="rf-wa">WhatsApp Number <i class="rf-req" aria-hidden="true">*</i></label>
+      <div class="rf-v"><input type="tel" id="rf-wa" name="whatsapp" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="01XXXXXXXXX"></div>
+      <label class="rf-k" for="rf-email">Email Address <i class="rf-req" aria-hidden="true">*</i></label>
+      <div class="rf-v"><input type="email" id="rf-email" name="email" autocomplete="email" maxlength="80" placeholder="name@example.com"></div>
+
+      <label class="rf-k" for="rf-guardian">Guardian Contact <i class="rf-req" aria-hidden="true">*</i></label>
+      <div class="rf-v"><input type="tel" id="rf-guardian" name="guardian" inputmode="tel" maxlength="16" placeholder="01XXXXXXXXX"></div>
+      <label class="rf-k" for="rf-addr">Present Address <i class="rf-req" aria-hidden="true">*</i></label>
+      <div class="rf-v"><input type="text" id="rf-addr" name="address" autocomplete="street-address" maxlength="160"></div>
+    </div>
+
+    <div class="rf-bar" role="heading" aria-level="4">2. Preferred Department, Activities &amp; Practical Skills (Tick Applicable)</div>
+    <div class="rf-cols">
+      <div class="rf-col"><b>A. Academic Department <i class="rf-req" aria-hidden="true">*</i></b>
+        <label class="rf-opt"><input type="checkbox" name="dept" value="Physics &amp; Astronomy"> Physics &amp; Astronomy</label>
+        <label class="rf-opt"><input type="checkbox" name="dept" value="Chemistry &amp; Lab Science"> Chemistry &amp; Lab Science</label>
+        <label class="rf-opt"><input type="checkbox" name="dept" value="Biology (Botany / Zoology)"> Biology (Botany / Zoology)</label>
+        <label class="rf-opt"><input type="checkbox" name="dept" value="Mathematics &amp; ICT"> Mathematics &amp; ICT</label>
+      </div>
+      <div class="rf-col"><b>B. Preferred Club Track <i class="rf-req" aria-hidden="true">*</i></b>
+        <label class="rf-opt"><input type="checkbox" name="track" value="2-Person Research &amp; Projects"> 2-Person Research &amp; Projects</label>
+        <label class="rf-opt"><input type="checkbox" name="track" value="Online Science Magazine"> Online Science Magazine</label>
+        <label class="rf-opt"><input type="checkbox" name="track" value="Olympiads, Quizzes &amp; Fests"> Olympiads, Quizzes &amp; Fests</label>
+        <label class="rf-opt"><input type="checkbox" name="track" value="Weekly Practical Lab Support"> Weekly Practical Lab Support</label>
+      </div>
+      <div class="rf-col"><b>C. Verifiable Skills <i class="rf-req" aria-hidden="true">*</i></b>
+        <label class="rf-opt"><input type="checkbox" name="skills" value="Article / Content Writing"> Article / Content Writing</label>
+        <label class="rf-opt"><input type="checkbox" name="skills" value="Graphic Design / Video Edit"> Graphic Design / Video Edit</label>
+        <label class="rf-opt"><input type="checkbox" name="skills" value="Event / PR Management"> Event / PR Management</label>
+        <label class="rf-opt"><input type="checkbox" name="skills" value="Coding / Presentation / Other"> Coding / Presentation / Other</label>
+      </div>
+    </div>
+
+    <div class="rf-bar" role="heading" aria-level="4">3. Past Experience &amp; Statement of Purpose <span class="rf-opt-tag">ঐচ্ছিক / Optional</span></div>
+    <div class="rf-box">
+      <label class="rf-ql" for="rf-exp">1. Mention any previous Olympiad participation, science fair projects, writing, or leadership experience (if none, write "Beginner"):</label>
+      <textarea id="rf-exp" name="experience" maxlength="1200"></textarea>
+      <label class="rf-ql rf-ql2" for="rf-why">2. Why do you want to join SKCSC, and what specific work/project can you contribute in the next 3 months?</label>
+      <textarea id="rf-why" name="purpose" maxlength="1500"></textarea>
+    </div>
+
+    <div class="rf-bar" role="heading" aria-level="4">4. Applicant Declaration</div>
+    <div class="rf-decl">I declare that the information provided above is true and accurate. I willingly apply to join <b>Shahid Kamaruzzaman College Science Club (SKCSC)</b> and agree to follow the Club Constitution, uphold laboratory safety and academic honesty, maintain regular participation, and contribute to the monthly/quarterly membership fund (20 BDT/month for General Members).</div>
+    <label class="rf-opt rf-agree"><input type="checkbox" name="declare" value="Agreed"> I have read the declaration above and agree to it.</label>
+    <div class="rf-sign">
+      <label>Guardian's Consent Signature <i class="rf-req" aria-hidden="true">*</i><input type="text" name="sign_guardian" maxlength="60" placeholder="Guardian's full name"></label>
+      <label>Signature of Applicant &amp; Date <i class="rf-req" aria-hidden="true">*</i><input type="text" name="sign_applicant" maxlength="60" placeholder="Type your full name"></label>
+    </div>
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="rf-foot">
+      <button type="submit" class="btn">জমা দাও</button>
+      <a class="back" href="#">← ফিরে যাও</a>
+    </div>
+    <p class="rf-note">Shahid A.H.M. Kamaruzzaman Govt. Degree College, Rajshahi — SKCSC Official Membership Form</p>
   </form>
+  <p class="apply-msg" id="apply-msg" role="status" aria-live="polite"></p>
 </section>
 
 <section id="research-centrifugal" class="subpage research">
@@ -1137,31 +1274,6 @@ nav .brand{font-weight:800}
 </div>
 </section>
 
-<section id="student" class="subpage">
-  <h2>তোমার তথ্য</h2>
-  <dl class="info">
-    <div><dt>নাম</dt><dd id="st-name"></dd></div>
-    <div><dt>স্টুডেন্ট আইডি</dt><dd id="st-id"></dd></div>
-    <div><dt>বিভাগ</dt><dd id="st-group"></dd></div>
-    <div id="st-sec-row"><dt>সেকশন</dt><dd id="st-sec"></dd></div>
-  </dl>
-  <form id="apply-form" class="apply-form" novalidate>
-    <label>পছন্দের ক্যাটাগরি
-      <select name="category" required>
-        <option value="" selected disabled>পছন্দের ক্যাটাগরি বেছে নাও</option>
-        <option>Program Management</option><option>Promoter &amp; Social</option><option>Designer</option><option>Treasurer</option><option>Representative</option>
-      </select>
-    </label>
-    <label>তোমার হোয়াটসঅ্যাপ নম্বর
-      <input type="tel" name="whatsapp" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="01XXXXXXXXX" required>
-      <span class="hint">যে নম্বরে হোয়াটসঅ্যাপ চালু আছে, সেটা দাও।</span>
-    </label>
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="submit-row"><button type="submit" class="btn">জমা দাও</button><a class="back" href="#apply">← আইডি বদলাও</a></div>
-    <p class="apply-msg" id="apply-msg" role="status" aria-live="polite"></p>
-  </form>
-</section>
-
 <section id="details-news" class="subpage">
   <span class="eyebrow">ফিচার্ড ইভেন্ট</span><h2>Oops! It’s in development.</h2>
   <p class="lead">We’re still building this page. Please check back soon.</p>
@@ -1264,131 +1376,72 @@ else if(!on&&was){let t=null;try{t=location.hash.length>1?document.querySelector
 addEventListener('hashchange',sync);sync()})();
 </script>
 <script>
-/* Application form. Put the address that receives the answers in APPLY_ENDPOINT
-   (for example a Google Apps Script web-app URL). While it is empty nothing is sent.
-   NAMES: Science section A, in order of student ID (20261001 onwards). Only names: keep
-   parents' names, board roll/registration numbers and photos out of this public file. */
+/* Member Recruitment Form. The answers are emailed to the club through APPLY_ENDPOINT (FormSubmit). */
 (function(){const APPLY_ENDPOINT="https://formsubmit.co/ajax/skcscofficial1@gmail.com";
-const NAMES=[
-"MD. RONY AHAMED",
-"MD. SABBIR HOSSEN",
-"SHAMIMA AFRIN WASIKA",
-"MD. JUBAIR RAHMAN",
-"MD. AL JUBAYER MASUM",
-"MST. MOTAHARUNNESA VABNA",
-"MST. NUSRAT ZAHAN EVA",
-"SADIA ISLAM BUSHRA",
-"MD. HAMIM ISLAM POLOK",
-"MST. ESRAT JAHAN MUMU",
-"MD MOSTOFA KAMAL",
-"S.M. SAADMAN SADIK",
-"MD. SAJID MAHMUD",
-"MD. RAFIUL ISLAM",
-"MD. AHOSAN AHMED SABBIR",
-"MD TANZIR RAHMAN SIYAM",
-"IBNA ISTIQ E LOKMAN",
-"MD. SHAFI AL MAHMUD",
-"MD EYADUL ISLAM ULLAS",
-"MST MOMOTAHINA NABILA",
-"TUNAJJINA FERDOUS",
-"MD. ABDUR RAHMAN RIFAT",
-"NOOR-A-NAWAF",
-"MD. RAIF ISLAM",
-"SAJUTI AKTHER LIZA",
-"MD ABDUS SAMI SARKAR",
-"SYED NAZIUR RAHMAN CHOWDHURY",
-"MD. ISRAK AHMED",
-"MD. JUBAYER HOSSAIN",
-"MD AL MOBASHER ITTIFAQ",
-"MIR MD SAKEEF WASIT",
-"MD RAHI AL MAHMUD",
-"SURID SHAMS ALAM",
-"SMORON SAHA RUPOM",
-"S. M. ZARIF TANZIM",
-"MD. SIYAM ARAFAT",
-"MD. SALMAN FARSI AKASH",
-"MD. ABU USAID ROUF",
-"MD. MAHADI HASAN",
-"S. M. FARHAN SAJIM",
-"NILOY PRAMANIK",
-"MD SABBIR HOSSEN SHANTO",
-"MD. ANAS AHAMMED",
-"MD. OMAR FARUK",
-"NAHIAN YEAZDANI",
-"MALIHA FARZANA CHOWDHURY",
-"IFFAT TAIEBA AHONA",
-"MD. ROKUNUZZAMAN REJVI",
-"MD HEDAYTULLAH NAEEM",
-"MIR MD. SABBIR AL SABIT",
-"MOHAMMAD OPHIUR RAHMAN",
-"UMAIYA KAMAL",
-"TASNIM FERDOUS",
-"MD. SHAHRIN ISLAM",
-"MST. ATIA SIDDIKA",
-"TASNIM NAHAR",
-"UTSHAB PAL",
-"MADHURJO SUTRADHAR",
-"TASNIA NOSHIN",
-"MD. HASAN REZA",
-"MST FARIHA TANJIM RODALA",
-"MST. TASFIA PERVIN",
-"TASMIM TUBA",
-"SHUVRO PRAMANIK",
-"MST. JINIA AFRIN",
-"S. M. MOSIUR RAHMAN",
-"MST. FARHANA NAZNIN",
-"MD. EYADUD BIN ARAFAT",
-"OWARISHA SIMRAN JUHI",
-"MD. SHAHRIAR NAFIS",
-"ATIKUR RAHMAN",
-"MD. SOWAT ZAMAN",
-"MST. SAMIA AHSAN NEHA",
-"MAISHA RAYNA",
-"TAHMID ABIR",
-"MST. MAHFUJA AKTER",
-"FARZANA AKTER",
-"MD. JANNATUN NAYEM",
-"MD. ISHTIAK ZIHAD",
-"MD. MAHIN ISLAM",
-"MAYISHA FARJANA",
-"MD. NAFIUR RAHMAN",
-"NUZHAT MALIHA DIYA",
-"FAHIM FUAD SAFI",
-"MD. AJFARUL HAQUE",
-"MD. ARMAN HOSSAIN",
-"AHNAF SHARIAR",
-"MUTASIM BILLAH SAKIB",
-"MD. ZUADUR RAHMAN ALVI"];
 const $=id=>document.getElementById(id);
-const idForm=$('id-form'),idf=$('sid'),idMsg=$('id-msg'),fm=$('apply-form'),msg=$('apply-msg');
-let student=null;
-const bn='০১২৩৪৫৬৭৮৯';
-idf.addEventListener('input',()=>{idMsg.textContent='';idf.value=idf.value.replace(/[০-৯]/g,c=>bn.indexOf(c)).replace(/\D/g,'').slice(0,8)});
-const find=id=>{const n=+id;
-const group=n>=20261001&&n<=20261185?'সায়েন্স':n>=20262001&&n<=20262073?'আর্টস':null;
-if(!group)return null;
-const name=NAMES[n-20261001]||'';
-return{id,group,name,section:name?'A':''}};
+const fm=$('apply-form'),msg=$('apply-msg'),openBtn=$('open-form');
+const bn='০১২৩৪৫৬৭৮৯',en=v=>v.replace(/[০-৯]/g,c=>bn.indexOf(c));
 const say=(t,c)=>{msg.textContent=t;msg.className='apply-msg '+(c||'')};
-const show=()=>{$('st-name').textContent=student.name||'তালিকায় এখনও যোগ হয়নি';$('st-id').textContent=student.id;$('st-group').textContent=student.group;
-$('st-sec').textContent=student.section;$('st-sec-row').hidden=!student.section;fm.reset();fm.querySelector('button[type=submit]').disabled=false;say('')};
-idForm.addEventListener('submit',e=>{e.preventDefault();
-if(!/^\d{8}$/.test(idf.value)){idMsg.textContent='স্টুডেন্ট আইডি ৮টি সংখ্যার হতে হবে।';idf.focus();return}
-student=find(idf.value);
-if(!student){idMsg.textContent='এই আইডি পাওয়া যায়নি। সংখ্যাগুলো আরেকবার মিলিয়ে দেখো।';idf.focus();return}
-show();location.hash='student'});
-const guard=()=>{if(location.hash==='#student'&&!student)location.replace('#apply')};
-addEventListener('hashchange',guard);guard();
+const phone=v=>{let p=en(v).replace(/[\s\-()]/g,'');if(/^\+?880/.test(p))p='0'+p.replace(/^\+?880/,'');return /^01[3-9]\d{8}$/.test(p)?p:null};
+const pad=n=>String(n).padStart(2,'0'),now=new Date();
+{const lg=document.querySelector('nav .brand img');if(lg)$('rf-crest').src=lg.src}
+$('rf-date').textContent=pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear();
+openBtn.addEventListener('click',()=>{fm.hidden=false;openBtn.hidden=true;openBtn.setAttribute('aria-expanded','true');say('');
+fm.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>fm.elements.full_name.focus({preventScroll:true}),450)});
+const other=$('rf-other');
+fm.addEventListener('change',e=>{if(e.target.name==='section_group'){const o=e.target.value==='Other';other.disabled=!o;if(o)other.focus();else other.value=''}});
+let photo=null;const pIn=$('rf-photo-in'),pImg=$('rf-photo-img'),pBox=$('rf-photo'),pX=$('rf-photo-x');
+const clearPhoto=()=>{photo=null;pIn.value='';if(pImg.src&&pImg.src.startsWith('blob:'))URL.revokeObjectURL(pImg.src);pImg.removeAttribute('src');pBox.classList.remove('has');pX.hidden=true};
+pX.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();clearPhoto()});
+pIn.addEventListener('change',()=>{const f=pIn.files[0];if(!f)return;
+if(!/^image\//.test(f.type)||f.size>15*1024*1024){say('ছবি JPG বা PNG হতে হবে এবং ১৫ MB-এর কম হতে হবে।','err');clearPhoto();return}
+const u=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const r=Math.min(1,800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+c.width=Math.round(im.naturalWidth*r);c.height=Math.round(im.naturalHeight*r);
+const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+c.toBlob(b=>{URL.revokeObjectURL(u);if(!b){say('ছবিটি পড়া যায়নি।','err');clearPhoto();return}
+if(pImg.src&&pImg.src.startsWith('blob:'))URL.revokeObjectURL(pImg.src);
+photo=b;pImg.src=URL.createObjectURL(b);pBox.classList.add('has');pX.hidden=false;say('')},'image/jpeg',.85)};
+im.onerror=()=>{URL.revokeObjectURL(u);say('ছবিটি পড়া যায়নি। JPG বা PNG ছবি দিন।','err');clearPhoto()};im.src=u});
+const val=n=>(fm.elements[n].value||'').trim();
+const checked=n=>[...fm.querySelectorAll('input[name='+n+']:checked')].map(x=>x.value);
+const bad=(t,el)=>{say(t,'err');el.focus();el.scrollIntoView({block:'center',behavior:'smooth'});return false};
 fm.addEventListener('submit',async e=>{e.preventDefault();
-if(!fm.elements.category.value){say('পছন্দের ক্যাটাগরি বেছে নাও।','err');return}
-const bn2='০১২৩৪৫৬৭৮৯';let wa=fm.elements.whatsapp.value.replace(/[০-৯]/g,c=>bn2.indexOf(c)).replace(/[\s\-()]/g,'');
-if(/^\+?880/.test(wa))wa='0'+wa.replace(/^\+?880/,'');
-if(!/^01[3-9]\d{8}$/.test(wa)){say('সঠিক হোয়াটসঅ্যাপ নম্বর দাও (যেমন 01712345678)।','err');fm.elements.whatsapp.focus();return}
-if(!APPLY_ENDPOINT){say('ফর্ম জমা নেওয়ার ব্যবস্থা এখনও চালু হয়নি। একটু পরে আবার চেষ্টা করো।','err');return}
-const data=new FormData(fm);data.set('whatsapp',wa);data.append('student_id',student.id);data.append('section',student.section||'');data.append('_subject','নতুন আবেদন: '+(student.name||'নাম নেই')+' ('+student.id+')');data.append('_template','table');data.append('_captcha','false');data.append('name',student.name);data.append('group',student.group);
+const radio=n=>fm.querySelector('input[name='+n+']');
+if(!/^[A-Za-z][A-Za-z .'\-]{2,}$/.test(val('full_name')))return bad('Full Name (English) ইংরেজি অক্ষরে পুরো নাম লিখুন।',fm.elements.full_name);
+if(!fm.elements.class_year.value)return bad('Class / Year বেছে নিন।',radio('class_year'));
+if(!fm.elements.section_group.value)return bad('Section & Group বেছে নিন।',radio('section_group'));
+if(fm.elements.section_group.value==='Other'&&!val('section_other'))return bad('Other-এর পাশে সেকশন বা গ্রুপের নাম লিখুন।',other);
+const roll=en(val('roll'));if(!/^\d{1,12}$/.test(roll))return bad('College Roll No. শুধু সংখ্যায় লিখুন।',fm.elements.roll);
+if(!val('blood'))return bad('Blood Group বেছে নিন।',fm.elements.blood);
+const wa=phone(val('whatsapp'));if(!wa)return bad('সঠিক হোয়াটসঅ্যাপ নম্বর দিন (যেমন 01712345678)।',fm.elements.whatsapp);
+const email=val('email');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return bad('সঠিক Email Address দিন (যেমন name@gmail.com)।',fm.elements.email);
+const gc=phone(val('guardian'));if(!gc)return bad('Guardian Contact-এ সঠিক মোবাইল নম্বর দিন (যেমন 01712345678)।',fm.elements.guardian);
+if(!val('address'))return bad('Present Address লিখুন।',fm.elements.address);
+const dept=checked('dept');if(!dept.length)return bad('A. Academic Department থেকে অন্তত একটি বেছে নিন।',radio('dept'));
+if(!checked('track').length)return bad('B. Preferred Club Track থেকে অন্তত একটি বেছে নিন।',radio('track'));
+if(!checked('skills').length)return bad('C. Verifiable Skills থেকে অন্তত একটি বেছে নিন।',radio('skills'));
+if(!fm.elements.declare.checked)return bad('Applicant Declaration-এ সম্মতি দিতে টিক চিহ্ন দিন।',fm.elements.declare);
+if(!val('sign_guardian'))return bad('Guardian\'s Consent Signature-এর ঘরে অভিভাবকের পুরো নাম লিখুন।',fm.elements.sign_guardian);
+if(!val('sign_applicant'))return bad('Signature of Applicant-এর ঘরে আপনার পুরো নাম লিখুন।',fm.elements.sign_applicant);
+if(!APPLY_ENDPOINT){say('ফর্ম জমা নেওয়ার ব্যবস্থা এখনও চালু হয়নি। একটু পরে আবার চেষ্টা করুন।','err');return}
+const d=new FormData(),add=(k,v)=>d.append(k,v||'—');
+const sec=fm.elements.section_group.value==='Other'?'Other: '+val('section_other'):fm.elements.section_group.value;
+add('Full Name (English)',val('full_name'));add('Class / Year',fm.elements.class_year.value);add('Section & Group',sec);
+add('College Roll No.',roll);add('Blood Group',val('blood'));add('WhatsApp Number',wa);
+d.append('email',email);
+add('Guardian Contact',gc);add('Present Address',val('address'));
+add('A. Academic Department',dept.join(', '));add('B. Preferred Club Track',checked('track').join(', '));add('C. Verifiable Skills',checked('skills').join(', '));
+add('Past Experience',val('experience'));add('Why join SKCSC / contribution in 3 months',val('purpose'));
+add('Declaration','Agreed');add('Guardian Consent Signature',val('sign_guardian'));add('Signature of Applicant',val('sign_applicant'));
+add('Date',$('rf-date').textContent);
+d.append('_subject','নতুন সদস্য আবেদন: '+val('full_name')+' (Roll '+roll+')');d.append('_template','table');d.append('_captcha','false');d.append('_honey',fm.elements._honey.value);
+if(photo)d.append('photo',photo,'photo-roll-'+roll+'.jpg');
 const b=fm.querySelector('button[type=submit]');b.disabled=true;say('পাঠানো হচ্ছে…');
-try{const r=await fetch(APPLY_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:data});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw{srv:1,m:String(j.message||r.status)};fm.reset();say('আপনার আবেদনটি জমা করা হয়েছে। পরবর্তী আপডেট আপনাকে আপনার হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।','ok');return}
-catch(x){if(x&&x.srv){say(/activat/i.test(x.m)?'ফর্মটি এখনও চালু করা হয়নি। skcscofficial1@gmail.com-এর ইনবক্স বা স্প্যাম ফোল্ডারে FormSubmit-এর ইমেইলে Activate Form চাপুন, তারপর আবার জমা দিন।':'ইমেইল সার্ভিস আবেদন নেয়নি ('+x.m+')। একটু পরে আবার চেষ্টা করো।','err')}else{say('সার্ভারের সাথে যোগাযোগ করা যায়নি। এই পেজটা GitHub-এর লিংক থেকে খুলে ইন্টারনেট দেখে আবার চেষ্টা করো।','err')}}
+try{const r=await fetch(APPLY_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:d});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw{srv:1,m:String(j.message||r.status)};
+fm.reset();clearPhoto();other.disabled=true;fm.hidden=true;
+say('আপনার আবেদনটি জমা করা হয়েছে। পরবর্তী আপডেট আপনাকে আপনার হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।','ok');msg.scrollIntoView({block:'center',behavior:'smooth'});return}
+catch(x){if(x&&x.srv){say(/activat/i.test(x.m)?'ফর্মটি এখনও চালু করা হয়নি। skcscofficial1@gmail.com-এর ইনবক্স বা স্প্যাম ফোল্ডারে FormSubmit-এর ইমেইলে Activate Form চাপুন, তারপর আবার জমা দিন।':'ইমেইল সার্ভিস আবেদন নেয়নি ('+x.m+')। একটু পরে আবার চেষ্টা করুন।','err')}else{say('সার্ভারের সাথে যোগাযোগ করা যায়নি। এই পেজটা GitHub-এর লিংক থেকে খুলে ইন্টারনেট দেখে আবার চেষ্টা করুন।','err')}}
 b.disabled=false});
 })();
 </script>
@@ -1412,7 +1465,7 @@ const l=document.createElement('a');l.href=u;l.download='centrifugal-launch-syst
 <script>
 /* "বিস্তারিত" pages: #details-physics, #details-chemistry, #details-biology, #details-math */
 (function(){const b=document.body;let open=null;
-const cur=()=>{const id=location.hash.slice(1);return /^(details-[a-z]+|student|research-centrifugal|research-python)$/.test(id)?document.getElementById(id):null};
+const cur=()=>{const id=location.hash.slice(1);return /^(details-[a-z]+|research-centrifugal|research-python)$/.test(id)?document.getElementById(id):null};
 const sync=()=>{const t=cur();
 if(open&&open!==t)open.classList.remove('open');
 b.classList.toggle('detail-view',!!t);
